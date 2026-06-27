@@ -1,0 +1,43 @@
+.custom-row {
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.custom-row:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.modal-overlay-custom {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.modal-overlay-custom:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.style-modal {
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 768px) {
+  .container-fluid {
+    flex-direction: column;
+  }
+  aside {
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--bs-border-color) !important;
+  }
+}

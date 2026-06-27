@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseBoard</title>
+  <link rel="stylesheet" href="bootstrap.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container-fluid p-0 d-flex min-vh-100">
+    
+    <aside class="bg-dark border-end border-secondary p-3 d-flex flex-column" style="width: 260px;">
+      <div class="d-flex align-items-center mb-4 px-2 text-white">
+        <span class="bg-success rounded-circle me-2" style="width: 10px; height: 10px; display: inline-block; box-shadow: 0 0 8px #22c55e;"></span>
+        <h5 class="m-0 fw-bold">PulseBoard</h5>
+      </div>
+      
+      <div class="list-group list-group-flush gap-1">
+        <a href="#" class="list-group-item list-group-item-action active rounded border-0 py-2">Overview</a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent text-muted rounded border-0 py-2">Services</a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent text-muted rounded border-0 py-2 d-flex justify-content-between align-items-center">
+          Alerts <span class="badge bg-danger rounded-circle p-1" style="font-size: 0.6rem;">3</span>
+        </a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent text-muted rounded border-0 py-2">Logs</a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent text-muted rounded border-0 py-2">Settings</a>
+      </div>
+    </aside>
+
+    <main class="flex-grow-1 bg-body-tertiary p-4 p-md-5">
+      
+      <header class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h3 class="fw-bold m-0 text-white">Infrastructure Overview</h3>
+          <small class="text-muted">Region: <strong class="text-secondary">ap-south-1</strong> &bull; 12 hosts &bull; auto-refresh paused</small>
+        </div>
+        <button class="btn btn-primary btn-sm px-3" type="button">Refresh</button>
+      </header>
+
+      <section class="row g-3 mb-5">
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="card bg-dark border-secondary p-3 shadow-sm h-100">
+            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">CPU Load</small>
+            <h2 class="fw-bold text-white my-1">72%</h2>
+            <div class="progress bg-secondary-subtle my-2" style="height: 6px;">
+              <div class="progress-bar bg-warning" style="width: 72%;"></div>
+            </div>
+            <small class="text-muted" style="font-size: 0.8rem;">avg across 12 cores</small>
+          </div>
+        </div>
+
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="card bg-dark border-secondary p-3 shadow-sm h-100">
+            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Memory</small>
+            <h2 class="fw-bold text-white my-1">58%</h2>
+            <div class="progress bg-secondary-subtle my-2" style="height: 6px;">
+              <div class="progress-bar bg-success" style="width: 58%;"></div>
+            </div>
+            <small class="text-muted" style="font-size: 0.8rem;">37.1 / 64 GB used</small>
+          </div>
+        </div>
+
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="card bg-dark border-secondary p-3 shadow-sm h-100">
+            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Disk I/O</small>
+            <h2 class="fw-bold text-white my-1">88%</h2>
+            <div class="progress bg-secondary-subtle my-2" style="height: 6px;">
+              <div class="progress-bar bg-danger" style="width: 88%;"></div>
+            </div>
+            <small class="text-muted" style="font-size: 0.8rem;">nearing capacity</small>
+          </div>
+        </div>
+
+        <div class="col-10 col-sm-6 col-md-3">
+          <div class="card bg-dark border-secondary p-3 shadow-sm h-100">
+            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Network</small>
+            <h2 class="fw-bold text-white my-1">34%</h2>
+            <div class="progress bg-secondary-subtle my-2" style="height: 6px;">
+              <div class="progress-bar bg-success" style="width: 34%;"></div>
+            </div>
+            <small class="text-muted" style="font-size: 0.8rem;">412 Mbps inbound</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="card bg-dark border-secondary p-4 shadow-sm">
+        <h5 class="fw-bold text-white mb-3">Services <span class="badge bg-secondary-subtle text-muted fs-6 ms-1" style="font-size: 0.75rem;">6 monitored</span></h5>
+        
+        <div class="list-group list-group-flush">
+          <a href="#modal-api" class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between align-items-center py-3 px-1 custom-row">
+            <div>
+              <span class="bg-success rounded-circle me-2 d-inline-block" style="width: 8px; height: 8px;"></span>
+              <strong class="me-2">api-gateway</strong> <span class="text-muted" style="font-size: 0.85rem;">web-01</span>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+              <span class="text-muted" style="font-size: 0.9rem;">42 ms</span>
+              <span class="badge bg-success-subtle text-success border border-success px-2 py-1">Operational</span>
+            </div>
+          </a>
+
+          <a href="#modal-auth" class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between align-items-center py-3 px-1 custom-row">
+            <div>
+              <span class="bg-success rounded-circle me-2 d-inline-block" style="width: 8px; height: 8px;"></span>
+              <strong class="me-2">auth-service</strong> <span class="text-muted" style="font-size: 0.85rem;">web-02</span>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+              <span class="text-muted" style="font-size: 0.9rem;">61 ms</span>
+              <span class="badge bg-success-subtle text-success border border-success px-2 py-1">Operational</span>
+            </div>
+          </a>
+
+          <a href="#modal-payments" class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between align-items-center py-3 px-1 custom-row">
+            <div>
+              <span class="bg-warning rounded-circle me-2 d-inline-block" style="width: 8px; height: 8px;"></span>
+              <strong class="me-2">payments</strong> <span class="text-muted" style="font-size: 0.85rem;">pay-03</span>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+              <span class="text-muted" style="font-size: 0.9rem;">350 ms</span>
+              <span class="badge bg-warning-subtle text-warning border border-warning px-2 py-1">Degraded</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal-overlay-custom" id="modal-api">
+    <div class="card bg-dark border-secondary p-4 mx-auto style-modal">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-white m-0">api-gateway</h4>
+        <a href="#" class="text-muted text-decoration-none fs-4">&times;</a>
+      </div>
+      <div class="text-white">
+        <p class="mb-2"><strong>Host:</strong> web-01</p>
+        <p class="mb-2"><strong>Status:</strong> Operational</p>
+        <p class="mb-2"><strong>Response:</strong> 42 ms</p>
+        <p class="mb-0"><strong>Timestamp:</strong> 10:45:00</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay-custom" id="modal-auth">
+    <div class="card bg-dark border-secondary p-4 mx-auto style-modal">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-white m-0">auth-service</h4>
+        <a href="#" class="text-muted text-decoration-none fs-4">&times;</a>
+      </div>
+      <div class="text-white">
+        <p class="mb-2"><strong>Host:</strong> web-02</p>
+        <p class="mb-2"><strong>Status:</strong> Operational</p>
+        <p class="mb-2"><strong>Response:</strong> 61 ms</p>
+        <p class="mb-0"><strong>Timestamp:</strong> 10:45:00</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay-custom" id="modal-payments">
+    <div class="card bg-dark border-secondary p-4 mx-auto style-modal">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-white m-0">payments</h4>
+        <a href="#" class="text-muted text-decoration-none fs-4">&times;</a>
+      </div>
+      <div class="text-white">
+        <p class="mb-2"><strong>Host:</strong> pay-03</p>
+        <p class="mb-2"><strong>Status:</strong> Degraded</p>
+        <p class="mb-2"><strong>Response:</strong> 350 ms</p>
+        <p class="mb-0"><strong>Timestamp:</strong> 10:45:00</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
